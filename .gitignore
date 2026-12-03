@@ -1,0 +1,11 @@
+# Sistema operativo
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editores
+.vscode/
+*.bak
+
+# Archivos temporales de Office
+~$*
