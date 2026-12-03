@@ -38,7 +38,9 @@ AgroTechBaseDeDatos/
 └── diagramas/
     ├── diagrama_logico.png           # Diagrama entidad-relación lógico
     ├── diagrama_fisico.png           # Diagrama físico (ERD Editor)
-    └── AgroDataERD.json.erd          # Fuente del diagrama físico (extensión ERD Editor de VS Code)
+    ├── AgroDataERD.json.erd          # Fuente del diagrama físico (extensión ERD Editor de VS Code)
+    ├── diagrama_documentos_hackolade.png  # Diagrama de documentos de MongoDB (Hackolade Studio)
+    └── AgroTech_Hackolade.json       # Modelo de Hackolade obtenido por ingeniería inversa
 ```
 
 ## Ejecución
@@ -124,6 +126,12 @@ Los scripts crean la base `agrotech` con 84 documentos en `lecturasSensores`, 42
 ### Diagrama físico
 
 ![Diagrama físico](diagramas/diagrama_fisico.png)
+
+### Diagrama de documentos (MongoDB)
+
+Obtenido con Hackolade Studio mediante ingeniería inversa de la base `agrotech`.
+
+![Diagrama de documentos](diagramas/diagrama_documentos_hackolade.png)
 
 ## Nota sobre los datos
 

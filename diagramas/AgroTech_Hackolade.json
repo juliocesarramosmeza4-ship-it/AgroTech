@@ -1,0 +1,1785 @@
+{
+  "modelName": "AgroTech",
+  "collections": [
+    {
+      "collectionName": "analisisLaboratorio",
+      "type": "object",
+      "properties": [
+        {
+          "code": "",
+          "name": "_id",
+          "isActivated": true,
+          "type": "objectId",
+          "primaryKey": true,
+          "GUID": "49727021-bfcb-4fba-8e41-a003bd9f17ac",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "codigoMuestra",
+          "isActivated": true,
+          "type": "string",
+          "pattern": "^LAB-[0-9]{4}-[0-9]{4}$",
+          "primaryKey": false,
+          "GUID": "ddf0fdaa-1bb9-4d62-9729-078ca8d2e987",
+          "required": true,
+          "sample": "LAB-2026-0020"
+        },
+        {
+          "code": "",
+          "name": "tipoAnalisis",
+          "isActivated": true,
+          "type": "string",
+          "enum": [
+            "Suelo",
+            "Foliar",
+            "Agua"
+          ],
+          "primaryKey": false,
+          "GUID": "52e00b0a-b081-48c8-ba48-4b8b2c54c957",
+          "required": true,
+          "sample": "Suelo"
+        },
+        {
+          "code": "",
+          "name": "sector",
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "code": "",
+              "name": "idSector",
+              "isActivated": true,
+              "type": "numeric",
+              "mode": "integer32",
+              "minimum": 1,
+              "primaryKey": false,
+              "GUID": "352f0281-1c51-407e-925c-94b71b49fea2",
+              "required": true,
+              "sample": 12
+            },
+            {
+              "code": "",
+              "name": "codigoSector",
+              "isActivated": true,
+              "type": "string",
+              "pattern": "^[A-Z]{2}-[0-9]{2}$",
+              "primaryKey": false,
+              "GUID": "499eaf21-3dc1-4e3d-8574-6c7ad8b0f041",
+              "required": true,
+              "sample": "SV-03"
+            },
+            {
+              "code": "",
+              "name": "nombreSector",
+              "isActivated": true,
+              "type": "string",
+              "primaryKey": false,
+              "GUID": "f6586a83-1d7c-4da9-b802-018fbf37134f",
+              "required": true,
+              "sample": "Pimiento piquillo"
+            },
+            {
+              "code": "",
+              "name": "idFinca",
+              "isActivated": true,
+              "type": "numeric",
+              "primaryKey": false,
+              "GUID": "783291fe-28d4-4e66-8f71-47db1cc17919",
+              "required": true,
+              "mode": "integer32",
+              "sample": 4
+            },
+            {
+              "code": "",
+              "name": "nombreFinca",
+              "isActivated": true,
+              "type": "string",
+              "primaryKey": false,
+              "GUID": "1b2e213f-e492-4311-b761-d2e8ac9d163e",
+              "required": true,
+              "sample": "Agroexportadora Sol de Virú"
+            }
+          ],
+          "additionalProperties": true,
+          "primaryKey": false,
+          "GUID": "4810a85f-4a00-4b0c-b027-d564808b0cfd",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "fechaMuestreo",
+          "isActivated": true,
+          "type": "date",
+          "primaryKey": false,
+          "GUID": "3e4ec9e2-f37b-479c-a66c-9369b33ebd88",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "laboratorio",
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "code": "",
+              "name": "nombre",
+              "isActivated": true,
+              "type": "string",
+              "primaryKey": false,
+              "GUID": "e4c6a07b-14e7-4144-ad76-99f73caee457",
+              "required": true,
+              "sample": "Laboratorio de Análisis de Suelos UNALM"
+            },
+            {
+              "code": "",
+              "name": "acreditadoINACAL",
+              "isActivated": true,
+              "type": "boolean",
+              "primaryKey": false,
+              "GUID": "8dee6c7a-f5a2-42ca-8aaf-674bfd733f4d",
+              "required": true,
+              "sample": true
+            }
+          ],
+          "additionalProperties": true,
+          "primaryKey": false,
+          "GUID": "e7f36db6-23cb-4655-add7-b46fa6e89298",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "parametros",
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "document",
+              "properties": [
+                {
+                  "code": "",
+                  "name": "nombre",
+                  "isActivated": true,
+                  "type": "string",
+                  "primaryKey": false,
+                  "GUID": "074223bc-f8dd-479c-911d-3ed60c868597",
+                  "required": true,
+                  "sample": "Conductividad eléctrica"
+                },
+                {
+                  "code": "",
+                  "name": "valor",
+                  "isActivated": true,
+                  "type": "numeric",
+                  "primaryKey": false,
+                  "GUID": "d98ac117-dfb9-476e-a90c-22252f2ac664",
+                  "required": true,
+                  "mode": "double",
+                  "sample": 1.76
+                },
+                {
+                  "code": "",
+                  "name": "unidad",
+                  "isActivated": true,
+                  "type": "string",
+                  "primaryKey": false,
+                  "GUID": "fbad3655-9bc1-424b-9548-f79cf38dc779",
+                  "required": true,
+                  "sample": "dS/m"
+                },
+                {
+                  "code": "",
+                  "name": "minOptimo",
+                  "isActivated": true,
+                  "type": "numeric",
+                  "primaryKey": false,
+                  "GUID": "f52ddcdd-b914-4266-94b5-4e6ab6f8a223",
+                  "required": true,
+                  "mode": "integer32",
+                  "sample": 0
+                },
+                {
+                  "code": "",
+                  "name": "maxOptimo",
+                  "isActivated": true,
+                  "type": "numeric",
+                  "primaryKey": false,
+                  "GUID": "ef2eee63-0b72-47a9-b46b-5b2bd0de7150",
+                  "required": true,
+                  "mode": "integer32",
+                  "sample": 2
+                }
+              ],
+              "additionalProperties": true,
+              "GUID": "e19b7a06-8c1e-4071-9324-d5adc88e4e78",
+              "arrayItem": true
+            }
+          ],
+          "additionalItems": true,
+          "minItems": 1,
+          "primaryKey": false,
+          "GUID": "557e6b78-8292-4c89-a0c3-3b7398887497",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "recomendacion",
+          "isActivated": true,
+          "type": "string",
+          "primaryKey": false,
+          "GUID": "2fa8e03b-7981-4028-9bd7-a43ec7c24677",
+          "required": true,
+          "sample": "Corregir materia orgánica, nitrógeno, fósforo, potasio, conductividad eléctrica en el próximo plan nutricional"
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "GUID": "14ef6d5b-7fee-49ca-a40a-b3296299afbe",
+        "properties": []
+      },
+      "isActivated": true,
+      "additionalProperties": true,
+      "validationLevel": "Strict",
+      "validationAction": "Error",
+      "storageEngineName": "WiredTiger",
+      "collectionUsers": [],
+      "indexes": [
+        {
+          "key": [
+            {
+              "keyId": "49727021-bfcb-4fba-8e41-a003bd9f17ac",
+              "type": "ascending"
+            }
+          ],
+          "name": "_id_",
+          "GUID": "55fa9225-8413-4f36-86ad-b86a4663b5b1"
+        },
+        {
+          "key": [
+            {
+              "keyId": "ddf0fdaa-1bb9-4d62-9729-078ca8d2e987",
+              "type": "ascending"
+            }
+          ],
+          "name": "ux_codigoMuestra",
+          "unique": true,
+          "GUID": "5046ee0b-2e84-4ed6-aad6-c72b007dd303"
+        },
+        {
+          "key": [
+            {
+              "keyId": "352f0281-1c51-407e-925c-94b71b49fea2",
+              "type": "ascending"
+            },
+            {
+              "keyId": "3e4ec9e2-f37b-479c-a66c-9369b33ebd88",
+              "type": "descending"
+            }
+          ],
+          "name": "ix_sector_fecha",
+          "GUID": "0623ba86-1d9d-4469-bc19-cf925bff1ffc"
+        },
+        {
+          "key": [
+            {
+              "keyId": "074223bc-f8dd-479c-911d-3ed60c868597",
+              "type": "ascending"
+            },
+            {
+              "keyId": "d98ac117-dfb9-476e-a90c-22252f2ac664",
+              "type": "ascending"
+            }
+          ],
+          "name": "ix_parametros",
+          "GUID": "d72a8dff-94f7-4efd-b8ea-603a41ce8787"
+        }
+      ],
+      "collation": {},
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "7ac54f32-c9b0-4f41-a199-f918b940e4a5",
+      "bucketId": "b2b0fe5b-ad30-43fb-a292-df2961d9497e"
+    },
+    {
+      "collectionName": "bitacoraCampo",
+      "type": "object",
+      "properties": [
+        {
+          "code": "",
+          "name": "_id",
+          "isActivated": true,
+          "type": "objectId",
+          "primaryKey": true,
+          "GUID": "9760f109-7d00-4c5d-9cb2-22f34f85adf4",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "fechaRegistro",
+          "isActivated": true,
+          "type": "date",
+          "primaryKey": false,
+          "GUID": "5dca7b50-0fb1-4e2d-bbea-ba0f523c2734",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "tipoRegistro",
+          "isActivated": true,
+          "type": "string",
+          "enum": [
+            "Plaga",
+            "Fenologia",
+            "Riego",
+            "Clima",
+            "Cosecha"
+          ],
+          "primaryKey": false,
+          "GUID": "d9ccf563-1b55-4218-870d-56c466bd29a0",
+          "required": true,
+          "sample": "Riego"
+        },
+        {
+          "code": "",
+          "name": "cultivo",
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "code": "",
+              "name": "idCultivo",
+              "isActivated": true,
+              "type": "numeric",
+              "mode": "integer32",
+              "minimum": 1,
+              "primaryKey": false,
+              "GUID": "2496f3b4-9791-4b50-8c83-f7d7ecced63b",
+              "required": true,
+              "sample": 15
+            },
+            {
+              "code": "",
+              "name": "nombreComun",
+              "isActivated": true,
+              "type": "string",
+              "primaryKey": false,
+              "GUID": "f4dea0ed-1e93-4910-bc13-4a552c331b8b",
+              "required": true,
+              "sample": "Mango"
+            },
+            {
+              "code": "",
+              "name": "variedad",
+              "isActivated": true,
+              "type": "string",
+              "primaryKey": false,
+              "GUID": "79c29a0f-7f45-4de4-b7e7-6bb7f55c7645",
+              "required": true,
+              "sample": "Edward"
+            },
+            {
+              "code": "",
+              "name": "codigoSector",
+              "isActivated": true,
+              "type": "string",
+              "pattern": "^[A-Z]{2}-[0-9]{2}$",
+              "primaryKey": false,
+              "GUID": "2dbf01d9-cda1-4ef7-b321-36f661c1d42d",
+              "required": true,
+              "sample": "LA-03"
+            },
+            {
+              "code": "",
+              "name": "nombreFinca",
+              "isActivated": true,
+              "type": "string",
+              "primaryKey": false,
+              "GUID": "3fde22ad-2307-4dcc-8c2f-f74d72376656",
+              "required": true,
+              "sample": "Fundo Los Algarrobos"
+            }
+          ],
+          "additionalProperties": true,
+          "primaryKey": false,
+          "GUID": "1cd41593-bb45-43e6-8073-2738c2be81c2",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "registradoPor",
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "code": "",
+              "name": "idEmpleado",
+              "isActivated": true,
+              "type": "numeric",
+              "mode": "integer32",
+              "minimum": 1,
+              "primaryKey": false,
+              "GUID": "6b1089df-92f7-42fd-857f-8ea836664d02",
+              "required": true,
+              "sample": 14
+            },
+            {
+              "code": "",
+              "name": "nombreCompleto",
+              "isActivated": true,
+              "type": "string",
+              "primaryKey": false,
+              "GUID": "0a83d6ea-e333-47d9-b353-4724c52a57bd",
+              "required": true,
+              "sample": "Segundo Ruiz Navarro"
+            },
+            {
+              "code": "",
+              "name": "rol",
+              "isActivated": true,
+              "type": "string",
+              "primaryKey": false,
+              "GUID": "60649dd1-9b48-4ad0-93c0-7643acbc870d",
+              "required": true,
+              "sample": "Operario agrícola"
+            }
+          ],
+          "additionalProperties": true,
+          "primaryKey": false,
+          "GUID": "f6a5dd6f-2825-4130-9223-e81bdd85531a",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "ubicacion",
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "code": "",
+              "name": "type",
+              "isActivated": true,
+              "type": "string",
+              "enum": [
+                "Point"
+              ],
+              "primaryKey": false,
+              "GUID": "b97f5352-0b69-42d1-b4f7-f43f4a2a2344",
+              "required": true,
+              "sample": "Point"
+            },
+            {
+              "code": "",
+              "name": "coordinates",
+              "isActivated": true,
+              "type": "array",
+              "properties": [
+                {
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "numeric",
+                  "GUID": "32871326-aecd-4721-a234-504f369d512a",
+                  "arrayItem": true,
+                  "mode": "double",
+                  "sample": -77.199293
+                }
+              ],
+              "additionalItems": true,
+              "minItems": 2,
+              "maxItems": 2,
+              "primaryKey": false,
+              "GUID": "f0ac1e66-a68f-4d9e-a81f-0a61641c8b8b",
+              "required": true
+            }
+          ],
+          "additionalProperties": true,
+          "primaryKey": false,
+          "GUID": "54e82f4c-1e51-4dfc-9e1a-91064612a232",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "detalle",
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "code": "",
+              "name": "volumenM3",
+              "isActivated": true,
+              "type": "numeric",
+              "primaryKey": false,
+              "GUID": "61ea797f-f37e-4740-bd07-5d10c5ad9e94",
+              "required": false,
+              "mode": "double",
+              "sample": 397.1
+            },
+            {
+              "code": "",
+              "name": "duracionMin",
+              "isActivated": true,
+              "type": "numeric",
+              "primaryKey": false,
+              "GUID": "210a08b9-0c21-48a5-bc8c-05b8115a260a",
+              "required": false,
+              "mode": "integer32",
+              "sample": 180
+            },
+            {
+              "code": "",
+              "name": "presionBar",
+              "isActivated": true,
+              "type": "numeric",
+              "primaryKey": false,
+              "GUID": "794e210b-4da7-490b-a86d-01c41f9cc1c6",
+              "required": false,
+              "mode": "double",
+              "sample": 1.8
+            },
+            {
+              "code": "",
+              "name": "accionRecomendada",
+              "isActivated": true,
+              "type": "string",
+              "primaryKey": false,
+              "GUID": "3a41811b-8200-45fb-a2ac-39b94c6c6b50",
+              "required": false,
+              "sample": "Instalar trampas y reforzar monitoreo"
+            },
+            {
+              "code": "",
+              "name": "calidad",
+              "isActivated": true,
+              "type": "document",
+              "properties": [
+                {
+                  "code": "",
+                  "name": "descartePct",
+                  "isActivated": true,
+                  "type": "numeric",
+                  "primaryKey": false,
+                  "GUID": "f86f8d81-eeff-46b7-be3d-782533e6cab5",
+                  "required": true,
+                  "mode": "integer32",
+                  "sample": 28
+                },
+                {
+                  "code": "",
+                  "name": "exportacionPct",
+                  "isActivated": true,
+                  "type": "numeric",
+                  "primaryKey": false,
+                  "GUID": "e6b5b1db-3618-4570-927f-0308a29adc0c",
+                  "required": true,
+                  "mode": "integer32",
+                  "sample": 87
+                },
+                {
+                  "code": "",
+                  "name": "nacionalPct",
+                  "isActivated": true,
+                  "type": "numeric",
+                  "primaryKey": false,
+                  "GUID": "1fa17081-925e-4c8c-94b8-eed361b5bef5",
+                  "required": true,
+                  "mode": "integer32",
+                  "sample": 18
+                }
+              ],
+              "additionalProperties": true,
+              "primaryKey": false,
+              "GUID": "9ef3db50-9525-4bf7-ab99-b59471fd3fe6",
+              "required": false
+            },
+            {
+              "code": "",
+              "name": "cantidadKg",
+              "isActivated": true,
+              "type": "numeric",
+              "primaryKey": false,
+              "GUID": "1ce4d73f-e8be-4b0b-917c-42e7c52325fe",
+              "required": false,
+              "mode": "integer32",
+              "sample": 8865
+            },
+            {
+              "code": "",
+              "name": "estadoObservado",
+              "isActivated": true,
+              "type": "string",
+              "primaryKey": false,
+              "GUID": "5fbcae3e-efe8-4efd-8689-2e6cbecf3c33",
+              "required": false,
+              "sample": "Fructificación"
+            },
+            {
+              "code": "",
+              "name": "evento",
+              "isActivated": true,
+              "type": "string",
+              "primaryKey": false,
+              "GUID": "99432b8b-74e6-4063-aa2a-1e7a793c81d7",
+              "required": false,
+              "sample": "Viento fuerte"
+            },
+            {
+              "code": "",
+              "name": "humedadRelativa",
+              "isActivated": true,
+              "type": "numeric",
+              "primaryKey": false,
+              "GUID": "d48b7439-1454-4593-a2a6-919efc96070b",
+              "required": false,
+              "mode": "integer32",
+              "sample": 88
+            },
+            {
+              "code": "",
+              "name": "jabas",
+              "isActivated": true,
+              "type": "numeric",
+              "primaryKey": false,
+              "GUID": "b529e8e4-c068-4be9-934b-0ee2cd9ab26d",
+              "required": false,
+              "mode": "integer32",
+              "sample": 886
+            },
+            {
+              "code": "",
+              "name": "nivelInfestacion",
+              "isActivated": true,
+              "type": "string",
+              "primaryKey": false,
+              "GUID": "3a17f863-85cc-4133-81ce-55cd124c94c4",
+              "required": false,
+              "sample": "Medio"
+            },
+            {
+              "code": "",
+              "name": "observacion",
+              "isActivated": true,
+              "type": "string",
+              "primaryKey": false,
+              "GUID": "69ae6585-eb58-44c1-a69e-d532479b505d",
+              "required": false,
+              "sample": "Desarrollo uniforme en el sector"
+            },
+            {
+              "code": "",
+              "name": "plaga",
+              "isActivated": true,
+              "type": "string",
+              "primaryKey": false,
+              "GUID": "06bf9052-03af-467d-9e46-c25602952eff",
+              "required": false,
+              "sample": "Mosca de la fruta"
+            },
+            {
+              "code": "",
+              "name": "porcentajeAvance",
+              "isActivated": true,
+              "type": "numeric",
+              "primaryKey": false,
+              "GUID": "057791c1-ee90-452b-aa5b-2c6c2d0667d3",
+              "required": false,
+              "mode": "integer32",
+              "sample": 80
+            },
+            {
+              "code": "",
+              "name": "porcentajePlantasAfectadas",
+              "isActivated": true,
+              "type": "numeric",
+              "primaryKey": false,
+              "GUID": "3c1d9139-fc43-4c79-8847-2e15bf4fb7fa",
+              "required": false,
+              "mode": "integer32",
+              "sample": 29
+            },
+            {
+              "code": "",
+              "name": "temperatura",
+              "isActivated": true,
+              "type": "numeric",
+              "primaryKey": false,
+              "GUID": "621a4ff8-0e5b-49aa-ac80-696f69ff0df1",
+              "required": false,
+              "mode": "double",
+              "sample": 32.3
+            }
+          ],
+          "additionalProperties": true,
+          "primaryKey": false,
+          "GUID": "cec23fea-62cd-423d-af62-22bdca3fec79",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "etiquetas",
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "string",
+              "GUID": "1fb943c6-f8a7-4b1e-b769-1046eab87980",
+              "arrayItem": true,
+              "sample": "riego"
+            }
+          ],
+          "additionalItems": true,
+          "primaryKey": false,
+          "GUID": "f9e1f742-98dd-4d80-ab51-607ae237db4f",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "sincronizado",
+          "isActivated": true,
+          "type": "boolean",
+          "primaryKey": false,
+          "GUID": "de3bbd5e-ba31-45fa-a3e6-23ea05a0d312",
+          "required": true,
+          "sample": true
+        },
+        {
+          "code": "",
+          "name": "evidencias",
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "document",
+              "properties": [
+                {
+                  "code": "",
+                  "name": "tipo",
+                  "isActivated": true,
+                  "type": "string",
+                  "enum": [
+                    "foto",
+                    "video",
+                    "audio"
+                  ],
+                  "primaryKey": false,
+                  "GUID": "2ed7034c-c7da-4e79-ab27-285e53fd0ab7",
+                  "required": true,
+                  "sample": "foto"
+                },
+                {
+                  "code": "",
+                  "name": "url",
+                  "isActivated": true,
+                  "type": "string",
+                  "pattern": "^https://",
+                  "primaryKey": false,
+                  "GUID": "54512dca-cf98-490e-aacd-83cc5c678d2d",
+                  "required": true,
+                  "sample": "https://storage.agrotech.pe/bitacora/2026-10-04-014.jpg"
+                },
+                {
+                  "code": "",
+                  "name": "descripcion",
+                  "isActivated": true,
+                  "type": "string",
+                  "primaryKey": false,
+                  "GUID": "4e0ef6e6-f110-4711-8c7d-9e64699a8154",
+                  "required": true,
+                  "sample": "Registro fotográfico de cosecha"
+                }
+              ],
+              "additionalProperties": true,
+              "GUID": "5da21182-242c-43b7-be66-cdadc8e53633",
+              "arrayItem": true
+            }
+          ],
+          "additionalItems": true,
+          "primaryKey": false,
+          "GUID": "1358b9a3-0e13-44b5-96c9-bd91e90eef08",
+          "required": false
+        },
+        {
+          "type": "choice",
+          "properties": [
+            {
+              "subschema": true,
+              "isActivated": true,
+              "type": "document",
+              "GUID": "d2e6207f-7c05-4721-8d34-d49f000a58a4",
+              "properties": [
+                {
+                  "code": "",
+                  "name": "tipoRegistro",
+                  "isActivated": true,
+                  "type": "string",
+                  "enum": [
+                    "Plaga"
+                  ],
+                  "GUID": "99ff14d0-9c29-4106-8d51-939ce5714767"
+                },
+                {
+                  "code": "",
+                  "name": "detalle",
+                  "isActivated": true,
+                  "type": "document",
+                  "properties": [
+                    {
+                      "code": "",
+                      "name": "nivelInfestacion",
+                      "isActivated": true,
+                      "type": "string",
+                      "enum": [
+                        "Bajo",
+                        "Medio",
+                        "Alto"
+                      ],
+                      "GUID": "5c76c257-c033-4e24-86fd-f49b73dcf04f",
+                      "required": true
+                    },
+                    {
+                      "code": "",
+                      "name": "porcentajePlantasAfectadas",
+                      "isActivated": true,
+                      "type": "numeric",
+                      "minimum": 0,
+                      "maximum": 100,
+                      "GUID": "e730066e-170e-4294-a2b6-217fddff6aa1",
+                      "required": true
+                    }
+                  ],
+                  "additionalProperties": true,
+                  "GUID": "8874d2af-dd57-427e-96a2-33cf604db61e"
+                }
+              ],
+              "additionalProperties": true
+            },
+            {
+              "subschema": true,
+              "isActivated": true,
+              "type": "document",
+              "GUID": "fec53092-aab6-4b6e-9e2e-f2afb35e4035",
+              "properties": [
+                {
+                  "code": "",
+                  "name": "tipoRegistro",
+                  "isActivated": true,
+                  "type": "string",
+                  "enum": [
+                    "Fenologia"
+                  ],
+                  "GUID": "9e30e3b3-28da-4bec-9095-d61a2cfaf2e1"
+                },
+                {
+                  "code": "",
+                  "name": "detalle",
+                  "isActivated": true,
+                  "type": "document",
+                  "properties": [
+                    {
+                      "code": "",
+                      "name": "estadoObservado",
+                      "isActivated": true,
+                      "type": "string",
+                      "enum": [
+                        "Siembra",
+                        "Germinación",
+                        "Vegetativo",
+                        "Floración",
+                        "Fructificación",
+                        "Maduración",
+                        "Cosechado"
+                      ],
+                      "GUID": "d7245f07-5981-4ed6-8d4e-7d73a298163b",
+                      "required": true
+                    },
+                    {
+                      "code": "",
+                      "name": "porcentajeAvance",
+                      "isActivated": true,
+                      "type": "numeric",
+                      "minimum": 0,
+                      "maximum": 100,
+                      "GUID": "c6f76a83-0e5f-42c8-a078-db2d5f6d612e",
+                      "required": true
+                    }
+                  ],
+                  "additionalProperties": true,
+                  "GUID": "1d82747b-e2af-4c2d-b09f-66e5cce77c9c"
+                }
+              ],
+              "additionalProperties": true
+            },
+            {
+              "subschema": true,
+              "isActivated": true,
+              "type": "document",
+              "GUID": "45c616ca-9d72-48c8-8bd1-e463272d232f",
+              "properties": [
+                {
+                  "code": "",
+                  "name": "tipoRegistro",
+                  "isActivated": true,
+                  "type": "string",
+                  "enum": [
+                    "Riego"
+                  ],
+                  "GUID": "1f593a9d-116f-45e1-a524-384ae2b7d15c"
+                },
+                {
+                  "code": "",
+                  "name": "detalle",
+                  "isActivated": true,
+                  "type": "document",
+                  "properties": [
+                    {
+                      "code": "",
+                      "name": "volumenM3",
+                      "isActivated": true,
+                      "type": "numeric",
+                      "minimum": 0,
+                      "GUID": "91f6c000-0ed3-491c-87bc-60303c3d9a9c",
+                      "required": true
+                    },
+                    {
+                      "code": "",
+                      "name": "duracionMin",
+                      "isActivated": true,
+                      "type": "numeric",
+                      "minimum": 1,
+                      "GUID": "8ee40c29-4d43-470c-896e-a8beac8e9694",
+                      "required": true
+                    }
+                  ],
+                  "additionalProperties": true,
+                  "GUID": "bc00eaca-1317-4040-bb40-6f0167d0eed9"
+                }
+              ],
+              "additionalProperties": true
+            },
+            {
+              "subschema": true,
+              "isActivated": true,
+              "type": "document",
+              "GUID": "70a66bfd-9e29-4401-901c-df7f87b00cac",
+              "properties": [
+                {
+                  "code": "",
+                  "name": "tipoRegistro",
+                  "isActivated": true,
+                  "type": "string",
+                  "enum": [
+                    "Clima"
+                  ],
+                  "GUID": "ef6cdd18-76d6-417d-95d1-f9d6e45f63cd"
+                },
+                {
+                  "code": "",
+                  "name": "detalle",
+                  "isActivated": true,
+                  "type": "document",
+                  "properties": [],
+                  "additionalProperties": true,
+                  "GUID": "1cf63bac-37ee-44f5-845e-2eeab608a5d8"
+                }
+              ],
+              "additionalProperties": true
+            },
+            {
+              "subschema": true,
+              "isActivated": true,
+              "type": "document",
+              "GUID": "5b1bd7be-894b-4291-bbb1-834e77a68e80",
+              "properties": [
+                {
+                  "code": "",
+                  "name": "tipoRegistro",
+                  "isActivated": true,
+                  "type": "string",
+                  "enum": [
+                    "Cosecha"
+                  ],
+                  "GUID": "9d1ad00e-5ace-4ed3-8cc4-a701edb0da1b"
+                },
+                {
+                  "code": "",
+                  "name": "detalle",
+                  "isActivated": true,
+                  "type": "document",
+                  "properties": [
+                    {
+                      "code": "",
+                      "name": "cantidadKg",
+                      "isActivated": true,
+                      "type": "numeric",
+                      "minimum": 1,
+                      "GUID": "fe0f8d3e-219c-45a1-ac01-0dc8648ded5f",
+                      "required": true
+                    }
+                  ],
+                  "additionalProperties": true,
+                  "GUID": "4f4675b7-e373-4ccd-8a82-40653b75350a"
+                }
+              ],
+              "additionalProperties": true
+            }
+          ],
+          "isActivated": true,
+          "choice": "anyOf",
+          "GUID": "30287650-8071-4059-bb24-f1cf4a8c1efc"
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "GUID": "902924e2-a8f0-4045-a836-4b516792e86b",
+        "properties": []
+      },
+      "isActivated": true,
+      "additionalProperties": true,
+      "validationLevel": "Strict",
+      "validationAction": "Error",
+      "storageEngineName": "WiredTiger",
+      "collectionUsers": [],
+      "indexes": [
+        {
+          "key": [
+            {
+              "keyId": "9760f109-7d00-4c5d-9cb2-22f34f85adf4",
+              "type": "ascending"
+            }
+          ],
+          "name": "_id_",
+          "GUID": "d71c4e2d-4acd-4f39-bda9-98cc5c0ddcb8"
+        },
+        {
+          "key": [
+            {
+              "keyId": "2496f3b4-9791-4b50-8c83-f7d7ecced63b",
+              "type": "ascending"
+            },
+            {
+              "keyId": "5dca7b50-0fb1-4e2d-bbea-ba0f523c2734",
+              "type": "descending"
+            }
+          ],
+          "name": "ix_cultivo_fecha",
+          "GUID": "5a1b25f5-d93e-4054-8b67-b74673f3dc8f"
+        },
+        {
+          "key": [
+            {
+              "keyId": "d9ccf563-1b55-4218-870d-56c466bd29a0",
+              "type": "ascending"
+            },
+            {
+              "keyId": "5dca7b50-0fb1-4e2d-bbea-ba0f523c2734",
+              "type": "descending"
+            }
+          ],
+          "name": "ix_tipo_fecha",
+          "GUID": "aba37b71-ea38-42bc-b578-7c73966f6a1b"
+        },
+        {
+          "key": [
+            {
+              "keyId": "54e82f4c-1e51-4dfc-9e1a-91064612a232",
+              "type": "2DSphere"
+            }
+          ],
+          "name": "ix_ubicacion_geo",
+          "2dsphereIndexVersion": 4,
+          "GUID": "4e4891fb-699f-445d-b058-63224eabcc9c"
+        }
+      ],
+      "collation": {},
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "bea0a205-5eff-4b1b-884d-a97a1877a5be",
+      "bucketId": "b2b0fe5b-ad30-43fb-a292-df2961d9497e"
+    },
+    {
+      "collectionName": "lecturasSensores",
+      "type": "object",
+      "properties": [
+        {
+          "code": "",
+          "name": "_id",
+          "isActivated": true,
+          "type": "objectId",
+          "primaryKey": true,
+          "GUID": "1b59c79b-c7dc-467a-81c4-44c9363e9ad6",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "sector",
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "code": "",
+              "name": "idSector",
+              "isActivated": true,
+              "type": "numeric",
+              "mode": "integer32",
+              "minimum": 1,
+              "primaryKey": false,
+              "GUID": "d25dc324-bdc8-4340-b83b-09011121ec4c",
+              "required": true,
+              "sample": 12
+            },
+            {
+              "code": "",
+              "name": "codigoSector",
+              "isActivated": true,
+              "type": "string",
+              "pattern": "^[A-Z]{2}-[0-9]{2}$",
+              "primaryKey": false,
+              "GUID": "f7ccaf55-2b23-42f5-b403-c11342c8dba2",
+              "required": true,
+              "sample": "SV-03"
+            },
+            {
+              "code": "",
+              "name": "nombreSector",
+              "isActivated": true,
+              "type": "string",
+              "primaryKey": false,
+              "GUID": "6ef5443d-ade3-4066-a47f-776583b09dbc",
+              "required": true,
+              "sample": "Pimiento piquillo"
+            },
+            {
+              "code": "",
+              "name": "idFinca",
+              "isActivated": true,
+              "type": "numeric",
+              "mode": "integer32",
+              "minimum": 1,
+              "primaryKey": false,
+              "GUID": "0b57db59-b1f2-47d6-851c-9e5305d352e6",
+              "required": true,
+              "sample": 4
+            },
+            {
+              "code": "",
+              "name": "nombreFinca",
+              "isActivated": true,
+              "type": "string",
+              "minLength": 3,
+              "primaryKey": false,
+              "GUID": "196a2323-72ef-4610-8e24-adada594584c",
+              "required": true,
+              "sample": "Agroexportadora Sol de Virú"
+            }
+          ],
+          "additionalProperties": true,
+          "primaryKey": false,
+          "GUID": "65ad3878-1bdf-4aea-922b-d0cd9822af0e",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "fecha",
+          "isActivated": true,
+          "type": "date",
+          "primaryKey": false,
+          "GUID": "0dc2a340-699c-4314-bec4-4f24429fc38d",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "sensores",
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "document",
+              "properties": [
+                {
+                  "code": "",
+                  "name": "codigo",
+                  "isActivated": true,
+                  "type": "string",
+                  "primaryKey": false,
+                  "GUID": "e334a115-e3a4-4a00-aef0-3b9fd3bad376",
+                  "required": true,
+                  "sample": "SR01-CE"
+                },
+                {
+                  "code": "",
+                  "name": "tipo",
+                  "isActivated": true,
+                  "type": "string",
+                  "primaryKey": false,
+                  "GUID": "afd6b4f2-6fb8-409a-93d9-9fea915b1813",
+                  "required": true,
+                  "sample": "Conductividad eléctrica y pH"
+                },
+                {
+                  "code": "",
+                  "name": "unidad",
+                  "isActivated": true,
+                  "type": "string",
+                  "primaryKey": false,
+                  "GUID": "0b4e39d4-0351-4dfd-8eae-5e896505e165",
+                  "required": true,
+                  "sample": "dS/m"
+                }
+              ],
+              "additionalProperties": true,
+              "GUID": "0a553c4c-021f-4ff4-93bc-db3baa466987",
+              "arrayItem": true
+            }
+          ],
+          "additionalItems": true,
+          "minItems": 1,
+          "primaryKey": false,
+          "GUID": "dad86c12-f243-48ef-94cf-c86f04adbb4e",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "lecturas",
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "document",
+              "properties": [
+                {
+                  "code": "",
+                  "name": "hora",
+                  "isActivated": true,
+                  "type": "date",
+                  "primaryKey": false,
+                  "GUID": "0b650b55-3d29-427f-b73f-2f59dffb0368",
+                  "required": true
+                },
+                {
+                  "code": "",
+                  "name": "humedadSuelo",
+                  "isActivated": true,
+                  "type": "numeric",
+                  "minimum": 0,
+                  "maximum": 100,
+                  "primaryKey": false,
+                  "GUID": "1ab52279-3a02-49e0-86d7-a4fa8ba30a4f",
+                  "required": true,
+                  "mode": "double",
+                  "sample": 26.8
+                },
+                {
+                  "code": "",
+                  "name": "temperaturaAire",
+                  "isActivated": true,
+                  "type": "numeric",
+                  "minimum": -10,
+                  "maximum": 55,
+                  "primaryKey": false,
+                  "GUID": "a57fbded-5f2b-413c-a8ab-c5347050dce2",
+                  "required": true,
+                  "mode": "double",
+                  "sample": 21.8
+                },
+                {
+                  "code": "",
+                  "name": "humedadRelativa",
+                  "isActivated": true,
+                  "type": "numeric",
+                  "minimum": 0,
+                  "maximum": 100,
+                  "primaryKey": false,
+                  "GUID": "1b94d042-cbd7-4489-9292-627517cb1f36",
+                  "required": true,
+                  "mode": "double",
+                  "sample": 63.4
+                },
+                {
+                  "code": "",
+                  "name": "conductividadElectrica",
+                  "isActivated": true,
+                  "type": "numeric",
+                  "minimum": 0,
+                  "primaryKey": false,
+                  "GUID": "1a4e7d29-2671-44f8-8b12-d0898c2d8f80",
+                  "required": true,
+                  "mode": "double",
+                  "sample": 0.94
+                },
+                {
+                  "code": "",
+                  "name": "phSuelo",
+                  "isActivated": true,
+                  "type": "numeric",
+                  "minimum": 0,
+                  "maximum": 14,
+                  "primaryKey": false,
+                  "GUID": "3b1c8eab-cdf2-4668-adcc-822fe4a75c5e",
+                  "required": true,
+                  "mode": "double",
+                  "sample": 7.85
+                }
+              ],
+              "additionalProperties": true,
+              "GUID": "aeab3431-0fe6-40c2-aead-d724443d91d1",
+              "arrayItem": true
+            }
+          ],
+          "additionalItems": true,
+          "minItems": 1,
+          "maxItems": 288,
+          "primaryKey": false,
+          "GUID": "83f27d55-ec74-466d-9ea2-3d0b4eba8048",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "resumen",
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "code": "",
+              "name": "totalLecturas",
+              "isActivated": true,
+              "type": "numeric",
+              "mode": "integer32",
+              "minimum": 1,
+              "primaryKey": false,
+              "GUID": "6df56a04-e760-4268-948c-b1274dd0fa29",
+              "required": true,
+              "sample": 8
+            },
+            {
+              "code": "",
+              "name": "humedadSueloPromedio",
+              "isActivated": true,
+              "type": "numeric",
+              "primaryKey": false,
+              "GUID": "e8311c08-c68c-4f6e-9b68-a523d330b6e5",
+              "required": true,
+              "mode": "double",
+              "sample": 22.93
+            },
+            {
+              "code": "",
+              "name": "temperaturaMax",
+              "isActivated": true,
+              "type": "numeric",
+              "primaryKey": false,
+              "GUID": "3a0acd4e-d355-4ba2-b071-418989c0fdeb",
+              "required": true,
+              "mode": "double",
+              "sample": 32.8
+            },
+            {
+              "code": "",
+              "name": "temperaturaMin",
+              "isActivated": true,
+              "type": "numeric",
+              "primaryKey": false,
+              "GUID": "f33c553a-5996-445b-a902-951a006689ae",
+              "required": true,
+              "mode": "double",
+              "sample": 21.8
+            }
+          ],
+          "additionalProperties": true,
+          "primaryKey": false,
+          "GUID": "60469ce0-d337-46ac-901b-f6bd75a0a6ab",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "alertas",
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "document",
+              "properties": [
+                {
+                  "code": "",
+                  "name": "tipo",
+                  "isActivated": true,
+                  "type": "string",
+                  "enum": [
+                    "Humedad de suelo baja",
+                    "Temperatura alta",
+                    "Conductividad alta"
+                  ],
+                  "primaryKey": false,
+                  "GUID": "05b93431-c0b4-4ef1-86a2-d6c60ff6259b",
+                  "required": true
+                },
+                {
+                  "code": "",
+                  "name": "valor",
+                  "isActivated": true,
+                  "type": "numeric",
+                  "primaryKey": false,
+                  "GUID": "53e829a1-5675-4ca6-9f59-cc3aaa7353fd",
+                  "required": true
+                },
+                {
+                  "code": "",
+                  "name": "hora",
+                  "isActivated": true,
+                  "type": "date",
+                  "primaryKey": false,
+                  "GUID": "70fd8b68-1980-4a2e-a85f-af757959a66a",
+                  "required": true
+                },
+                {
+                  "code": "",
+                  "name": "atendida",
+                  "isActivated": true,
+                  "type": "boolean",
+                  "primaryKey": false,
+                  "GUID": "b9c5ba76-75cf-4143-aacf-1c18b0c9dace",
+                  "required": true
+                }
+              ],
+              "additionalProperties": true,
+              "GUID": "b0d33aab-5ed2-4f10-a95c-b928b87137c3",
+              "arrayItem": true
+            }
+          ],
+          "additionalItems": true,
+          "primaryKey": false,
+          "GUID": "94ff3ceb-6b09-4e13-8117-c4b6ec6177e4",
+          "required": true
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "GUID": "323147d5-543b-4316-9824-3b2af77bad80",
+        "properties": []
+      },
+      "isActivated": true,
+      "additionalProperties": true,
+      "validationLevel": "Strict",
+      "validationAction": "Error",
+      "storageEngineName": "WiredTiger",
+      "collectionUsers": [],
+      "indexes": [
+        {
+          "key": [
+            {
+              "keyId": "1b59c79b-c7dc-467a-81c4-44c9363e9ad6",
+              "type": "ascending"
+            }
+          ],
+          "name": "_id_",
+          "GUID": "e2fb4c08-a3b7-49ff-80db-4e9190b02374"
+        },
+        {
+          "key": [
+            {
+              "keyId": "d25dc324-bdc8-4340-b83b-09011121ec4c",
+              "type": "ascending"
+            },
+            {
+              "keyId": "0dc2a340-699c-4314-bec4-4f24429fc38d",
+              "type": "descending"
+            }
+          ],
+          "name": "ux_sector_fecha",
+          "unique": true,
+          "GUID": "b545bc8b-44de-4253-8090-985e26507500"
+        },
+        {
+          "key": [
+            {
+              "keyId": "05b93431-c0b4-4ef1-86a2-d6c60ff6259b",
+              "type": "ascending"
+            },
+            {
+              "keyId": "b9c5ba76-75cf-4143-aacf-1c18b0c9dace",
+              "type": "ascending"
+            }
+          ],
+          "name": "ix_alertas",
+          "GUID": "872ba126-f664-4096-9d2e-d66eeaab1a0e"
+        }
+      ],
+      "collation": {},
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "2ff7d370-ca40-4d01-9df2-8d81789b68f1",
+      "bucketId": "b2b0fe5b-ad30-43fb-a292-df2961d9497e"
+    }
+  ],
+  "buckets": [
+    {
+      "name": "agrotech",
+      "type": "bucket",
+      "collectionIds": [
+        "7ac54f32-c9b0-4f41-a199-f918b940e4a5",
+        "bea0a205-5eff-4b1b-884d-a97a1877a5be",
+        "2ff7d370-ca40-4d01-9df2-8d81789b68f1"
+      ],
+      "backgroundColor": {
+        "r": 129,
+        "g": 212,
+        "b": 250,
+        "a": 1
+      },
+      "show": true,
+      "isActivated": true,
+      "GUID": "b2b0fe5b-ad30-43fb-a292-df2961d9497e"
+    }
+  ],
+  "views": [],
+  "relationships": [],
+  "users": [],
+  "diagramViews": [],
+  "idToNameHashTable": {
+    "b2b0fe5b-ad30-43fb-a292-df2961d9497e": "agrotech",
+    "49727021-bfcb-4fba-8e41-a003bd9f17ac": "_id",
+    "ddf0fdaa-1bb9-4d62-9729-078ca8d2e987": "codigoMuestra",
+    "52e00b0a-b081-48c8-ba48-4b8b2c54c957": "tipoAnalisis",
+    "4810a85f-4a00-4b0c-b027-d564808b0cfd": "sector",
+    "352f0281-1c51-407e-925c-94b71b49fea2": "idSector",
+    "499eaf21-3dc1-4e3d-8574-6c7ad8b0f041": "codigoSector",
+    "f6586a83-1d7c-4da9-b802-018fbf37134f": "nombreSector",
+    "783291fe-28d4-4e66-8f71-47db1cc17919": "idFinca",
+    "1b2e213f-e492-4311-b761-d2e8ac9d163e": "nombreFinca",
+    "3e4ec9e2-f37b-479c-a66c-9369b33ebd88": "fechaMuestreo",
+    "e7f36db6-23cb-4655-add7-b46fa6e89298": "laboratorio",
+    "e4c6a07b-14e7-4144-ad76-99f73caee457": "nombre",
+    "8dee6c7a-f5a2-42ca-8aaf-674bfd733f4d": "acreditadoINACAL",
+    "557e6b78-8292-4c89-a0c3-3b7398887497": "parametros",
+    "074223bc-f8dd-479c-911d-3ed60c868597": "nombre",
+    "d98ac117-dfb9-476e-a90c-22252f2ac664": "valor",
+    "fbad3655-9bc1-424b-9548-f79cf38dc779": "unidad",
+    "f52ddcdd-b914-4266-94b5-4e6ab6f8a223": "minOptimo",
+    "ef2eee63-0b72-47a9-b46b-5b2bd0de7150": "maxOptimo",
+    "2fa8e03b-7981-4028-9bd7-a43ec7c24677": "recomendacion",
+    "7ac54f32-c9b0-4f41-a199-f918b940e4a5": "analisisLaboratorio",
+    "9760f109-7d00-4c5d-9cb2-22f34f85adf4": "_id",
+    "5dca7b50-0fb1-4e2d-bbea-ba0f523c2734": "fechaRegistro",
+    "d9ccf563-1b55-4218-870d-56c466bd29a0": "tipoRegistro",
+    "1cd41593-bb45-43e6-8073-2738c2be81c2": "cultivo",
+    "2496f3b4-9791-4b50-8c83-f7d7ecced63b": "idCultivo",
+    "f4dea0ed-1e93-4910-bc13-4a552c331b8b": "nombreComun",
+    "79c29a0f-7f45-4de4-b7e7-6bb7f55c7645": "variedad",
+    "2dbf01d9-cda1-4ef7-b321-36f661c1d42d": "codigoSector",
+    "3fde22ad-2307-4dcc-8c2f-f74d72376656": "nombreFinca",
+    "f6a5dd6f-2825-4130-9223-e81bdd85531a": "registradoPor",
+    "6b1089df-92f7-42fd-857f-8ea836664d02": "idEmpleado",
+    "0a83d6ea-e333-47d9-b353-4724c52a57bd": "nombreCompleto",
+    "60649dd1-9b48-4ad0-93c0-7643acbc870d": "rol",
+    "54e82f4c-1e51-4dfc-9e1a-91064612a232": "ubicacion",
+    "b97f5352-0b69-42d1-b4f7-f43f4a2a2344": "type",
+    "f0ac1e66-a68f-4d9e-a81f-0a61641c8b8b": "coordinates",
+    "cec23fea-62cd-423d-af62-22bdca3fec79": "detalle",
+    "61ea797f-f37e-4740-bd07-5d10c5ad9e94": "volumenM3",
+    "210a08b9-0c21-48a5-bc8c-05b8115a260a": "duracionMin",
+    "794e210b-4da7-490b-a86d-01c41f9cc1c6": "presionBar",
+    "3a41811b-8200-45fb-a2ac-39b94c6c6b50": "accionRecomendada",
+    "9ef3db50-9525-4bf7-ab99-b59471fd3fe6": "calidad",
+    "f86f8d81-eeff-46b7-be3d-782533e6cab5": "descartePct",
+    "e6b5b1db-3618-4570-927f-0308a29adc0c": "exportacionPct",
+    "1fa17081-925e-4c8c-94b8-eed361b5bef5": "nacionalPct",
+    "1ce4d73f-e8be-4b0b-917c-42e7c52325fe": "cantidadKg",
+    "5fbcae3e-efe8-4efd-8689-2e6cbecf3c33": "estadoObservado",
+    "99432b8b-74e6-4063-aa2a-1e7a793c81d7": "evento",
+    "d48b7439-1454-4593-a2a6-919efc96070b": "humedadRelativa",
+    "b529e8e4-c068-4be9-934b-0ee2cd9ab26d": "jabas",
+    "3a17f863-85cc-4133-81ce-55cd124c94c4": "nivelInfestacion",
+    "69ae6585-eb58-44c1-a69e-d532479b505d": "observacion",
+    "06bf9052-03af-467d-9e46-c25602952eff": "plaga",
+    "057791c1-ee90-452b-aa5b-2c6c2d0667d3": "porcentajeAvance",
+    "3c1d9139-fc43-4c79-8847-2e15bf4fb7fa": "porcentajePlantasAfectadas",
+    "621a4ff8-0e5b-49aa-ac80-696f69ff0df1": "temperatura",
+    "f9e1f742-98dd-4d80-ab51-607ae237db4f": "etiquetas",
+    "de3bbd5e-ba31-45fa-a3e6-23ea05a0d312": "sincronizado",
+    "1358b9a3-0e13-44b5-96c9-bd91e90eef08": "evidencias",
+    "2ed7034c-c7da-4e79-ab27-285e53fd0ab7": "tipo",
+    "54512dca-cf98-490e-aacd-83cc5c678d2d": "url",
+    "4e0ef6e6-f110-4711-8c7d-9e64699a8154": "descripcion",
+    "99ff14d0-9c29-4106-8d51-939ce5714767": "tipoRegistro",
+    "8874d2af-dd57-427e-96a2-33cf604db61e": "detalle",
+    "5c76c257-c033-4e24-86fd-f49b73dcf04f": "nivelInfestacion",
+    "e730066e-170e-4294-a2b6-217fddff6aa1": "porcentajePlantasAfectadas",
+    "9e30e3b3-28da-4bec-9095-d61a2cfaf2e1": "tipoRegistro",
+    "1d82747b-e2af-4c2d-b09f-66e5cce77c9c": "detalle",
+    "d7245f07-5981-4ed6-8d4e-7d73a298163b": "estadoObservado",
+    "c6f76a83-0e5f-42c8-a078-db2d5f6d612e": "porcentajeAvance",
+    "1f593a9d-116f-45e1-a524-384ae2b7d15c": "tipoRegistro",
+    "bc00eaca-1317-4040-bb40-6f0167d0eed9": "detalle",
+    "91f6c000-0ed3-491c-87bc-60303c3d9a9c": "volumenM3",
+    "8ee40c29-4d43-470c-896e-a8beac8e9694": "duracionMin",
+    "ef6cdd18-76d6-417d-95d1-f9d6e45f63cd": "tipoRegistro",
+    "1cf63bac-37ee-44f5-845e-2eeab608a5d8": "detalle",
+    "9d1ad00e-5ace-4ed3-8cc4-a701edb0da1b": "tipoRegistro",
+    "4f4675b7-e373-4ccd-8a82-40653b75350a": "detalle",
+    "fe0f8d3e-219c-45a1-ac01-0dc8648ded5f": "cantidadKg",
+    "bea0a205-5eff-4b1b-884d-a97a1877a5be": "bitacoraCampo",
+    "1b59c79b-c7dc-467a-81c4-44c9363e9ad6": "_id",
+    "65ad3878-1bdf-4aea-922b-d0cd9822af0e": "sector",
+    "d25dc324-bdc8-4340-b83b-09011121ec4c": "idSector",
+    "f7ccaf55-2b23-42f5-b403-c11342c8dba2": "codigoSector",
+    "6ef5443d-ade3-4066-a47f-776583b09dbc": "nombreSector",
+    "0b57db59-b1f2-47d6-851c-9e5305d352e6": "idFinca",
+    "196a2323-72ef-4610-8e24-adada594584c": "nombreFinca",
+    "0dc2a340-699c-4314-bec4-4f24429fc38d": "fecha",
+    "dad86c12-f243-48ef-94cf-c86f04adbb4e": "sensores",
+    "e334a115-e3a4-4a00-aef0-3b9fd3bad376": "codigo",
+    "afd6b4f2-6fb8-409a-93d9-9fea915b1813": "tipo",
+    "0b4e39d4-0351-4dfd-8eae-5e896505e165": "unidad",
+    "83f27d55-ec74-466d-9ea2-3d0b4eba8048": "lecturas",
+    "0b650b55-3d29-427f-b73f-2f59dffb0368": "hora",
+    "1ab52279-3a02-49e0-86d7-a4fa8ba30a4f": "humedadSuelo",
+    "a57fbded-5f2b-413c-a8ab-c5347050dce2": "temperaturaAire",
+    "1b94d042-cbd7-4489-9292-627517cb1f36": "humedadRelativa",
+    "1a4e7d29-2671-44f8-8b12-d0898c2d8f80": "conductividadElectrica",
+    "3b1c8eab-cdf2-4668-adcc-822fe4a75c5e": "phSuelo",
+    "60469ce0-d337-46ac-901b-f6bd75a0a6ab": "resumen",
+    "6df56a04-e760-4268-948c-b1274dd0fa29": "totalLecturas",
+    "e8311c08-c68c-4f6e-9b68-a523d330b6e5": "humedadSueloPromedio",
+    "3a0acd4e-d355-4ba2-b071-418989c0fdeb": "temperaturaMax",
+    "f33c553a-5996-445b-a902-951a006689ae": "temperaturaMin",
+    "94ff3ceb-6b09-4e13-8117-c4b6ec6177e4": "alertas",
+    "05b93431-c0b4-4ef1-86a2-d6c60ff6259b": "tipo",
+    "53e829a1-5675-4ca6-9f59-cc3aaa7353fd": "valor",
+    "70fd8b68-1980-4a2e-a85f-af757959a66a": "hora",
+    "b9c5ba76-75cf-4143-aacf-1c18b0c9dace": "atendida",
+    "2ff7d370-ca40-4d01-9df2-8d81789b68f1": "lecturasSensores"
+  },
+  "definitions": {
+    "type": "definitions",
+    "properties": [],
+    "GUID": "2ad1b2c5-1be2-4bc9-8c86-75b3a8d93240"
+  },
+  "polyglotDefinitions": {
+    "type": "polyglotDefinitions",
+    "properties": [],
+    "GUID": "a8f92d8b-f969-4895-8b53-809b8e4b5bca"
+  },
+  "externalDefinitions": {
+    "type": "externalDefinitions",
+    "properties": [],
+    "GUID": "fa0ec0d8-3425-4131-893f-88b22bc00679"
+  },
+  "sources": [],
+  "decorativeSymbols": [],
+  "businessGlossaries": [],
+  "businessGlossaryTerms": [],
+  "dbVersion": "v9.x",
+  "dbVendor": "MongoDB",
+  "appTarget": "MONGODB",
+  "creationTS": "2026-12-03T02:40:36.909Z",
+  "GUID": "bc5c4520-405f-4b89-bd63-a3f5bc8cc4dd",
+  "isLineageEnabled": false,
+  "hackoladeMeta": {
+    "validationErrors": {
+      "modelName": false
+    }
+  },
+  "author": "AgroData Labs",
+  "lastModifTS": "2026-12-03T02:47:06.615Z",
+  "persistenceSchemaVersion": "9",
+  "isCreatedByPlugin": true,
+  "pluginInformation": {
+    "pluginEngineVersion": "1.0.0"
+  },
+  "applicationInformation": {
+    "version": "9.0.2"
+  },
+  "settings": {
+    "centralPane": {
+      "dbLevel": {
+        "erd": [
+          {
+            "GUID": "7ac54f32-c9b0-4f41-a199-f918b940e4a5",
+            "x": 1114,
+            "y": 1764,
+            "width": 323,
+            "height": 415,
+            "color": {}
+          },
+          {
+            "GUID": "bea0a205-5eff-4b1b-884d-a97a1877a5be",
+            "x": 1514,
+            "y": 1228.9783845278728,
+            "width": 444,
+            "height": 1391.0443686006822,
+            "color": {}
+          },
+          {
+            "GUID": "2ff7d370-ca40-4d01-9df2-8d81789b68f1",
+            "x": 1064,
+            "y": 1064,
+            "width": 367,
+            "height": 613,
+            "color": {}
+          }
+        ],
+        "erdDefinitions": {
+          "erd": [],
+          "rootPath": [],
+          "entities": [],
+          "decorativeSymbols": []
+        },
+        "buckets": [
+          {
+            "x": 1000,
+            "y": 1000,
+            "GUID": "b2b0fe5b-ad30-43fb-a292-df2961d9497e"
+          }
+        ],
+        "collapsedNodes": [],
+        "activeRelationship": "",
+        "activeRelationshipFields": {
+          "childField": [],
+          "parentField": []
+        },
+        "selectedCollections": [],
+        "displayColorPicker": false,
+        "graphView": {
+          "erd": [],
+          "buckets": [],
+          "decorativeSymbols": [],
+          "forceLayout": true,
+          "defaultLinkLength": 300
+        },
+        "diagramViews": [],
+        "decorativeSymbols": [],
+        "nestedCollectionsLayout": "horizontal",
+        "options": [
+          {
+            "autoWidth": false,
+            "autoHeight": false,
+            "GUID": "bea0a205-5eff-4b1b-884d-a97a1877a5be"
+          }
+        ],
+        "relationshipUpdateDisabled": false,
+        "displayOptions": {}
+      },
+      "collectionLevel": {},
+      "changed": false
+    },
+    "dtDiagram": {
+      "collapsedNodes": [],
+      "shouldDistributeCollections": false
+    }
+  }
+}
